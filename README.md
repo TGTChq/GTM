@@ -183,6 +183,20 @@ staffing, industry, work-arrangement, geography, and role-quality gates used by
 Step 2. Allocation round-robins across functional buckets before giving a bucket
 more page-2 calls. Hard monthly/subscription quota responses abort immediately.
 
+To try the filters before you have a saved JSearch file, fetch one page
+of remote postings from the free US sample from The [Jobs API](https://thejobsapi.com/).
+The 500 jobs refresh daily at midnight UTC. Only the first command needs
+network access. Neither command needs a key.
+
+```bash
+python fetch_replay_sample.py sample-us.json
+python run_filter_replay.py --input sample-us.json --output-dir data/replay/sample
+```
+
+The helper refuses to replace an existing file. It classifies roles locally
+and leaves the live acquisition lanes alone. The sample can have few or
+no remote roles, so use it to inspect rejection reasons, not to estimate yield.
+
 Saved JSearch data can be re-filtered without any external calls:
 
 ```bash
