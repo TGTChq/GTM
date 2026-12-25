@@ -8,7 +8,8 @@ def test_remote_sample_keeps_distinct_ids_and_skips_non_remote_or_foreign_rows()
         "description_text": "Remote within the US", "salary": None,
     }
     rows = remote_jobs({"jobs": [
-        job, job, dict(job, id=2, url="https://example.org/jobs?id=2"),
+        job, job, dict(job, id=2, url="https://example.org/jobs?id=2",
+                       salary={"min": 0, "max": 1200, "currency": "USD", "period": "WEEK"}),
         dict(job, id=3, remote=None), dict(job, id=4, remote=False),
         dict(job, id=5, country="CA"),
     ]})
@@ -19,3 +20,6 @@ def test_remote_sample_keeps_distinct_ids_and_skips_non_remote_or_foreign_rows()
     assert rows[0]["employer_website"] == ""
     assert rows[0]["_matched_role"]
     assert rows[0]["_role_relevance_status"]
+    assert rows[1]["job_min_salary"] is None
+    assert rows[1]["job_max_salary"] == 1200
+    assert rows[1]["job_salary_period"] == "WEEK"

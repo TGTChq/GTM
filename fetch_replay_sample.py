@@ -34,7 +34,7 @@ def remote_jobs(page: dict) -> list[dict]:
             posted_at=job.get("posted_at"),
             expires_at=job.get("valid_through"),
             employment_type=next(iter(job.get("employment_types") or []), ""),
-            salary_min=pay.get("min"),
+            salary_min=pay.get("min") or None,
             salary_max=pay.get("max"),
             salary_currency=pay.get("currency"),
             salary_period=pay.get("period"),
